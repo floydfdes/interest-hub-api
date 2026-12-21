@@ -1,5 +1,5 @@
 {
-  "name": "interest-hub-api-v2",
+  "name": "interest-hub-api",
   "version": "1.0.0",
   "description": "Backend API for InterestHub — built with Express.js and MongoDB.",
   "main": "dist/index.js",
@@ -17,15 +17,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/floydfdes/interest-hub-api-v2.git"
+    "url": "git+https://github.com/floydfdes/interest-hub-api.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/floydfdes/interest-hub-api-v2/issues"
+    "url": "https://github.com/floydfdes/interest-hub-api/issues"
   },
-  "homepage": "https://github.com/floydfdes/interest-hub-api-v2#readme",
+  "homepage": "https://github.com/floydfdes/interest-hub-api#readme",
   "dependencies": {
     "@aws-sdk/client-ses": "^3.1075.0",
     "bcryptjs": "^3.0.3",
