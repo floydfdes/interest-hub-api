@@ -440,12 +440,13 @@ export const unmute = async (req: AuthRequest, res: Response) => {
 
 export const search = async (req: Request, res: Response) => {
   try {
-    const query = typeof req.query.query === "string" ? req.query.query : req.query.q;
-    if (typeof query !== "string" || query.trim().length < 2) {
+    const rawQuery = typeof req.query.query === "string" ? req.query.query : typeof req.query.q === "string" ? req.query.q : "";
+    const trimmed = rawQuery.trim();
+    if (trimmed.length === 1) {
       res.status(400).json({ message: "Search query must contain at least 2 characters" });
       return;
     }
-    const users = await searchUsers(query.trim());
+    const users = await searchUsers(trimmed);
     res.status(200).json(users);
   } catch (error) {
     logError("User search failed", error);

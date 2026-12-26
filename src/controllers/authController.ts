@@ -13,6 +13,16 @@ import { AuthRequest } from "../middleware/authMiddleware";
 import logger from "../utils/logger";
 import { getActivityRequestContext, recordActivity } from "../services/activityService";
 
+const getRefreshCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? ("none" as const) : ("lax" as const),
+    path: "/api/auth",
+  };
+};
+
 export const registerUser = async (req: Request, res: Response): Promise<void> => {
   const { name, email, password, username } = req.body;
 
@@ -26,10 +36,7 @@ export const registerUser = async (req: Request, res: Response): Promise<void> =
 
     res
       .cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        path: "/api/auth",
+        ...getRefreshCookieOptions(),
         maxAge: 30 * 24 * 60 * 60 * 1000,
       })
       .status(201)
@@ -52,10 +59,7 @@ export const loginUser = async (req: Request, res: Response): Promise<void> => {
 
     res
       .cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        path: "/api/auth",
+        ...getRefreshCookieOptions(),
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
       })
       .status(200)
@@ -73,10 +77,7 @@ export const reactivateUser = async (req: Request, res: Response): Promise<void>
 
     res
       .cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        path: "/api/auth",
+        ...getRefreshCookieOptions(),
         maxAge: 30 * 24 * 60 * 60 * 1000,
       })
       .status(200)
@@ -103,12 +104,7 @@ export const refreshAccessToken = (req: Request, res: Response): void => {
 };
 
 export const logoutUser = (req: AuthRequest, res: Response): void => {
-  res.clearCookie("refreshToken", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    path: "/api/auth",
-  });
+  res.clearCookie("refreshToken", getRefreshCookieOptions());
 
   logger.info(`User logged out: ${req.userId} from ${req.ip}`);
 

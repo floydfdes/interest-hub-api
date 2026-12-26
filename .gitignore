@@ -135,3 +135,10 @@ src/**/*.js
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+.ai/
+AGENTS.md
+CLAUDE.md
+.cursor/rules/ai-navigation.mdc
+.github/copilot-instructions.md
+.github/instructions/backend.instructions.md
