@@ -664,6 +664,11 @@ export const unpinPost = async (req: AuthRequest, res: Response) => {
 
 export const getPostById = async (req: AuthRequest, res: Response) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      res.status(404).json({ message: "Post not found" });
+      return;
+    }
+
     const post = await getPostByIdService(req.params.id, req.userId);
 
     if (!post) {

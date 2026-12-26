@@ -1,4 +1,5 @@
 import { Response } from "express";
+import mongoose from "mongoose";
 import {
   createCommentService,
   deleteCommentService,
@@ -21,6 +22,11 @@ import { getPagination } from "../utils/pagination";
 
 export const getPostComments = async (req: AuthRequest, res: Response) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      res.status(404).json({ message: "Post not found" });
+      return;
+    }
+
     const comments = await getPostCommentsService(
       req.params.id,
       getPagination(req.query),
